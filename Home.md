@@ -1,1 +1,2 @@
-Welcome to the openssl-pkey-ec-ies wiki!
+Hey, just a warn. This implementation is broken.
+During encryption `EC_POINT_point2oct` output `cryptogram_key_data(cryptogram)` should be used as input for KDF, and then during decryption also is not used. Thats why it works. Also HMAC is missing tag length calculation (which by default is 8 bytes long containing zeros). This breaks compatibility ie with Java BC implementation.
